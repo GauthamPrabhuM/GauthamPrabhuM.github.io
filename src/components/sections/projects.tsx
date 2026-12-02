@@ -2,17 +2,6 @@ import { PROJECTS } from '@/lib/data'
 import { Section } from '@/components/ui/section'
 import { FadeIn } from '@/components/ui/fade-in'
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <p className="text-pretty text-sm leading-relaxed text-foreground/85">
-      <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
-        {label}.{' '}
-      </span>
-      {children}
-    </p>
-  )
-}
-
 export function Projects() {
   return (
     <Section
@@ -35,11 +24,9 @@ export function Projects() {
 
               <p className="mt-0.5 text-[13px] text-accent">{project.status}</p>
 
-              <div className="mt-3 space-y-2">
-                <Row label="Motivation">{project.motivation}</Row>
-                <Row label="Approach">{project.approach}</Row>
-                <Row label="Contribution">{project.contribution}</Row>
-              </div>
+              <p className="mt-3 max-w-prose text-pretty text-sm leading-relaxed text-foreground/85">
+                {project.summary}
+              </p>
 
               <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
                 {project.stack.join(' · ')}

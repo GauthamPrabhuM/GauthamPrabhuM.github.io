@@ -9,7 +9,7 @@ export const PROFILE = {
   // What I want to be read as, first line of the page.
   headline: 'Machine learning researcher',
   subhead:
-    'I research temporal graph learning at MiCoSys Lab, San José State University, and build agentic AI systems at Cisco. I am interested in why models that work in one setting fail in another: when data go missing, conditions shift, or parts that work on their own make the combined model worse.',
+    'I work on temporal graph learning at MiCoSys Lab, San José State University, and build agentic AI systems at Cisco. I am interested in why a model that works in one setting breaks in another.',
   currentLine:
     'Research Intern, MiCoSys Lab, San José State University · Software Engineer II, AI Acceleration, Cisco',
   // Short callout under the name. Set to null to hide it.
@@ -40,126 +40,67 @@ export const RESEARCH_INTERESTS = [
 // ── Research narrative ────────────────────────────────────────────────────────
 export const NARRATIVE = {
   thesis:
-    'Most of my projects end up being about why a model fails once its assumptions stop holding. I work on this empirically: build the model, test it, then go through what broke.',
+    'Most of my projects end up asking why a model fails once its assumptions stop holding. I work on it empirically, by building the model and studying what goes wrong.',
   paragraphs: [
     {
       heading: 'Incomplete data',
-      body: 'At IIT Kharagpur\'s Medical Informatics Lab I built dual-encoder, cross-attention models to detect macular degeneration from thermal and structural OCT scans. The scans came in at different resolutions and many patients were missing one modality, so the model had to work without it. I also compared RGB, HSV and thermal inputs to see which helped detection most.',
+      body: 'At IIT Kharagpur\'s Medical Informatics Lab I built models to detect macular degeneration from thermal and structural OCT scans. Many patients had only one of the two scans, so the model had to work without the other.',
     },
     {
       heading: 'Comparing architectures',
-      body: 'In QuCardio we benchmarked quantum kernel methods and quanvolutional networks for classifying heart disease from ECG images. The quanvolutional model reached 97.31% accuracy, 3.88 points above a comparable CNN. I also extended Pegasos QSVC from binary to four-class classification.',
+      body: 'In QuCardio we compared quantum kernel methods with quanvolutional networks for classifying heart disease from ECG images. The quanvolutional model reached 97.31% accuracy, 3.88 points above a comparable CNN.',
     },
     {
       heading: 'Hardware test failures',
-      body: 'At Cisco I am lead developer of an agentic test-triage platform for hardware tests that fail on factory lines. It finds root causes for about 70% of previously undiagnosed failures, and it turned the manual triage steps of test and quality engineers into agent workflows.',
+      body: 'At Cisco I am the lead developer of an agentic triage platform for hardware tests that fail on factory lines. It finds the root cause for about 70% of failures that used to go undiagnosed.',
     },
     {
       heading: 'Text and structure',
-      body: 'At MiCoSys Lab, with Dr. Saptarshi Sengupta, I test whether LLM text features help temporal link prediction. Our first model underperformed a text-aware baseline, so we reproduced CROSS (NeurIPS 2025), matched its published results, and evaluated it under one common protocol. The gains depend on protocol and dataset: CROSS helps most on unseen nodes but turns seed-dependent on ICEWS1819, and a text encoder 15 times larger made results worse. I am first author on the poster, at the Stanford Graph Learning Workshop (SNAP) 2026.',
+      body: 'At MiCoSys Lab, with Dr. Saptarshi Sengupta, I test whether LLM text features help temporal link prediction. Our first model underperformed a text-aware baseline, so we reproduced CROSS (NeurIPS 2025) and ran it under one common protocol. It helped most on unseen nodes but was unstable across seeds on ICEWS1819. A text encoder 15 times larger made results worse.',
     },
   ],
   future:
-    'Next I want to pin down when text carries information the interaction history does not, and how to evaluate these models so a reported gain survives a change of protocol.',
+    'Next I want to find out when text carries information the interaction history does not, and how to evaluate these models so a reported gain survives a change of protocol.',
 }
-
-// ── Research questions ────────────────────────────────────────────────────────
-// Rendered as a numbered box inside the research statement.
-export const RESEARCH_QUESTIONS = [
-  {
-    id: 'RQ1',
-    question:
-      'Do reported gains from adding LLMs to temporal graph models hold up under a common evaluation protocol?',
-  },
-  {
-    id: 'RQ2',
-    question:
-      'When does the text on a graph carry information that the interaction history does not?',
-  },
-  {
-    id: 'RQ3',
-    question: 'Do larger text encoders or deeper fusion improve link prediction?',
-  },
-] as const
 
 // ── News ─────────────────────────────────────────────────────────────────────
 // Reverse-chronological, one line each.
 export const NEWS = [
   {
     date: 'Nov 2026',
-    text: 'First-author poster at the Stanford Graph Learning Workshop (SNAP) 2026, on when LLM text features help temporal link prediction.',
+    text: 'Presented my first-author poster at the Stanford Graph Learning Workshop (SNAP).',
   },
   {
     date: '2026',
-    text: 'Won the Offensive Summit capture-the-flag security competition at Cisco.',
+    text: 'Won the Offensive Summit CTF at Cisco.',
   },
   {
     date: 'Mar 2026',
-    text: 'Joined MiCoSys Lab, San José State University, as a Research Intern with Dr. Saptarshi Sengupta.',
+    text: 'Joined MiCoSys Lab at San José State University to work with Dr. Saptarshi Sengupta.',
   },
   {
     date: 'Oct 2025',
-    text: 'Promoted to Software Engineer II on the AI Acceleration team at Cisco.',
+    text: 'Promoted to Software Engineer II at Cisco.',
   },
   {
     date: '2025',
-    text: 'Reviewer for ICMLDE 2025.',
+    text: 'Reviewed for ICMLDE 2025.',
   },
   {
     date: 'Aug 2024',
-    text: 'Promoted from intern to Software Engineer I at Cisco.',
+    text: 'Joined Cisco full time as Software Engineer I.',
   },
   {
     date: '2024',
-    text: 'Graduated from Manipal Institute of Technology, B.Tech in Computer Science, 8.91/10.',
-  },
-  {
-    date: '2024',
-    text: 'Second runner-up of 100+ entries in Cisco\'s Intern Case Study Competition.',
+    text: 'Graduated from Manipal Institute of Technology.',
   },
   {
     date: 'Apr 2024',
-    text: 'Vaccine misinformation paper published in Procedia Computer Science (ICMLDE 2023).',
-  },
-  {
-    date: 'Jan 2024',
-    text: 'Joined Cisco Supply Chain as a Software Engineering Intern.',
+    text: 'Vaccine misinformation paper published in Procedia Computer Science.',
   },
   {
     date: 'Dec 2023',
-    text: 'QuCardio published in IEEE Access. 60+ citations since.',
-  },
-  {
-    date: '2023',
-    text: 'Presented SatelTensor at the TCML Workshop, IISc Bengaluru.',
-  },
-  {
-    date: '2023',
-    text: 'Radio telescope design paper and retinal segmentation review published in Journal of Physics: Conference Series.',
-  },
-  {
-    date: '2023',
-    text: 'Attended the CNI Summer School on Dynamic Resource Allocation at IISc Bengaluru.',
-  },
-  {
-    date: 'Summer 2023',
-    text: 'Research internship at the Medical Informatics Lab, IIT Kharagpur. Presented at the Digital Health Symposium.',
-  },
-  {
-    date: '2023',
-    text: 'VIKAS and EyeEncrypt published in Springer CCIS vol. 1804.',
-  },
-  {
-    date: '2022',
-    text: 'QuCardio placed in the top 16 of 1,626 teams at the Global Quantum Science and Technology Hackathon.',
-  },
-  {
-    date: '2022',
-    text: 'Led our team to the Smart India Hackathon Grand Finale with VIKAS.',
-  },
-  {
-    date: '2022',
-    text: 'Attended the ACM Winter School on Optimization for ML and Operations Research at IIT Goa.',
+    text: 'QuCardio published in IEEE Access. It has 60+ citations.',
   },
 ] as const
 
@@ -225,7 +166,7 @@ export const PUBLICATIONS = [
     venueDetail: 'vol. 11, pp. 136122–136135',
     venueType: 'Journal (Q1)',
     year: 2023,
-    note: 'QSVC, Pegasos QSVC and quanvolutional networks for ECG image classification. The quanvolutional model reached 97.31% accuracy, 3.88 points above a comparable CNN. Supported by a $10,200 MeitY–AWS QCAL grant.',
+    note: 'Quantum kernel methods and quanvolutional networks for classifying ECG images. The quanvolutional model reached 97.31% accuracy.',
     citations: '60+',
     doi: '10.1109/ACCESS.2023.3338145',
     link: 'https://ieeexplore.ieee.org/document/10335179',
@@ -255,7 +196,7 @@ export const PUBLICATIONS = [
     venueDetail: 'vol. 235, pp. 1803–1813 (ICMLDE 2023)',
     venueType: 'Conference',
     year: 2024,
-    note: 'BERT and XLNet fine-tuned on the 15,073-tweet ANTi-Vax dataset, plus a Reddit user-association graph built from vaccine-discussion threads.',
+    note: 'Transformer classifiers for vaccine misinformation, paired with a graph of how Reddit users in vaccine threads connect.',
     citations: null,
     doi: '10.1016/j.procs.2024.04.171',
     link: 'https://www.sciencedirect.com/science/article/pii/S1877050924008470',
@@ -285,7 +226,7 @@ export const PUBLICATIONS = [
     venueDetail: 'vol. 1804',
     venueType: 'Conference',
     year: 2023,
-    note: 'Combines text and image inputs to triage incoming information during disaster response. First author.',
+    note: 'Uses text and images together to triage incoming reports during disaster response.',
     citations: null,
     doi: '10.1007/978-981-99-2264-2_22',
     link: 'https://link.springer.com/chapter/10.1007/978-981-99-2264-2_22',
@@ -308,7 +249,7 @@ export const PUBLICATIONS = [
     venueDetail: 'vol. 1804',
     venueType: 'Conference',
     year: 2023,
-    note: 'Retinal vessel segmentation for 3,000+ fundus images, with Diffie–Hellman key exchange and AES-256 so the images can leave the hospital network encrypted.',
+    note: 'Retinal vessel segmentation on 3,000+ fundus images, encrypted so the images can leave the hospital network safely.',
     citations: null,
     doi: '10.1007/978-981-99-2264-2_9',
     link: 'https://link.springer.com/chapter/10.1007/978-981-99-2264-2_9',
@@ -340,7 +281,7 @@ export const PUBLICATIONS = [
     venueDetail: 'vol. 2571, p. 012021',
     venueType: 'Peer-reviewed',
     year: 2023,
-    note: 'Reviews the deep learning architectures, preprocessing steps and evaluation protocols used for retinal vessel segmentation.',
+    note: 'A survey of deep learning methods for retinal vessel segmentation.',
     citations: null,
     doi: '10.1088/1742-6596/2571/1/012021',
     link: 'https://iopscience.iop.org/article/10.1088/1742-6596/2571/1/012021',
@@ -387,12 +328,8 @@ export const PROJECTS = [
     title: 'LLM Text Features for Temporal Link Prediction',
     period: '2026 – Present',
     status: 'First-author poster · Stanford Graph Learning Workshop (SNAP) 2026',
-    motivation:
-      'Recent methods add LLM summaries to temporal graph networks and report large gains. We wanted to know if those gains hold under a stricter evaluation.',
-    approach:
-      'Reproduced CROSS (NeurIPS 2025), a reported state-of-the-art LLM-augmented model, on Enron and ICEWS1819, then compared it with DyGFormer and a lightweight structure-aware gate (SAGE) under a common 100-negative protocol over 5 seeds.',
-    contribution:
-      'The reproduction matched the published results. Under 100 negatives the gains depended on protocol and dataset: CROSS helped most on unseen nodes (MRR 0.70 vs 0.63 on Enron) but turned seed-dependent on ICEWS1819 (0.60 ± 0.20). SAGE matched CROSS, and swapping MiniLM for BGE-large, 15 times the size, did not help. Full paper in preparation.',
+    summary:
+      'Recent methods add LLM summaries to temporal graph networks and report large gains. We reproduced CROSS (NeurIPS 2025) on Enron and ICEWS1819 and matched its published numbers. Under a stricter 100-negative protocol over 5 seeds, CROSS helped most on unseen nodes (MRR 0.70 vs 0.63 on Enron) but swung widely across seeds on ICEWS1819 (0.60 ± 0.20). A lightweight structure-aware gate (SAGE) matched it, and a text encoder 15 times larger did not help.',
     stack: ['PyTorch', 'DyGLib', 'LLMs', 'Sentence encoders'],
     links: [],
   },
@@ -401,12 +338,8 @@ export const PROJECTS = [
     title: 'QuCardio: Quantum ML for Cardiovascular Diagnosis',
     period: '2022 – 2023',
     status: 'Published · IEEE Access',
-    motivation:
-      'Classical models plateau on some ECG classification tasks. Quantum feature maps might separate classes they cannot.',
-    approach:
-      'QSVC, Pegasos QSVC and quanvolutional networks on ECG images. I extended Pegasos QSVC from binary to four-class with six one-vs-one models, and tuned feature maps, qubit counts and circuit depth.',
-    contribution:
-      'The quanvolutional model reached 97.31% accuracy, 3.88 points above a comparable CNN. Supported by a $10,200 MeitY–AWS QCAL grant. Grand finalist, top 16 of 1,626 teams.',
+    summary:
+      'Classical models plateau on some ECG classification tasks, and we wanted to see if quantum feature maps could separate what they cannot. I extended Pegasos QSVC from binary to four-class with six one-vs-one models. The quanvolutional model reached 97.31% accuracy, 3.88 points above a comparable CNN.',
     stack: ['Qiskit', 'Python', 'Quantum ML', 'scikit-learn'],
     links: [
       { label: 'Paper', href: 'https://ieeexplore.ieee.org/document/10335179' },
@@ -421,11 +354,8 @@ export const PROJECTS = [
     title: 'Vaccine Misinformation: Transformers and User Graphs',
     period: '2022 – 2023',
     status: 'Published · Procedia CS',
-    motivation: 'Text classifiers see what is said, not who is talking to whom.',
-    approach:
-      'Fine-tuned BERT and XLNet on the 15,073-tweet ANTi-Vax dataset, and built a Reddit user-association graph that links authors by post-comment cosine similarity.',
-    contribution:
-      'Compared precision-recall trade-offs between the two models and inspected dense user clusters with NetworkX.',
+    summary:
+      'We fine-tuned BERT and XLNet on the 15,073-tweet ANTi-Vax dataset to flag misinformation. A classifier only sees the text, so we also linked Reddit authors by post-comment similarity to find the clusters where misinformation gathers.',
     stack: ['BERT', 'XLNet', 'PyTorch', 'NetworkX'],
     links: [
       {
@@ -439,10 +369,8 @@ export const PROJECTS = [
     title: 'SatelTensor: Tensor Decomposition for Satellite Data',
     period: '2023',
     status: 'Talk · TCML, IISc',
-    motivation:
-      'Generic dimensionality reduction throws away the spatial and temporal structure of satellite image stacks.',
-    approach: 'Tucker and CP decompositions that keep the two separate.',
-    contribution: 'Presented at the TCML Workshop, IISc Bengaluru.',
+    summary:
+      'Generic dimensionality reduction loses the spatial and temporal structure of satellite image stacks. Tucker and CP decompositions keep the two apart.',
     stack: ['Python', 'TensorLy', 'NumPy'],
     links: [],
   },
@@ -459,8 +387,7 @@ export const RESEARCH_EXPERIENCE = [
     location: 'Remote',
     current: true,
     points: [
-      'Tested whether LLM-generated semantics improve temporal link prediction on DTGB text-attributed graphs (Enron, ICEWS1819) once all models are evaluated under one common protocol.',
-      'Reproduced CROSS and matched its published results, then compared it with DyGFormer and a structure-aware gate (SAGE) over 5 seeds. The gains depend on protocol and dataset: CROSS helps most on unseen nodes, SAGE matches it, and larger text encoders do not help.',
+      'Testing whether LLM text features improve temporal link prediction once every model is evaluated under the same protocol.',
       'First-author poster at the Stanford Graph Learning Workshop (SNAP) 2026. Full paper in preparation.',
     ],
   },
@@ -473,8 +400,8 @@ export const RESEARCH_EXPERIENCE = [
     location: 'Remote',
     current: false,
     points: [
-      'Built dual-encoder, cross-attention models to detect macular degeneration from thermal and structural OCT, robust to missing modalities and mixed resolutions.',
-      'Compared RGB, HSV and thermal inputs for detection. Presented at the IIT Kharagpur Digital Health Symposium.',
+      'Built dual-encoder, cross-attention models that detect macular degeneration from thermal and structural OCT scans, even when one scan is missing.',
+      'Presented at the IIT Kharagpur Digital Health Symposium.',
     ],
   },
   {
@@ -486,8 +413,8 @@ export const RESEARCH_EXPERIENCE = [
     location: 'Manipal, India',
     current: false,
     points: [
-      'Benchmarked QSVC, Pegasos QSVC and quanvolutional networks on ECG images. The quanvolutional model reached 97.31%, 3.88 points above a comparable CNN.',
-      'Extended Pegasos QSVC to four classes. Supported by a $10,200 MeitY–AWS QCAL grant. Published in IEEE Access.',
+      'Benchmarked quantum kernel methods against quanvolutional networks on ECG images and extended Pegasos QSVC to four classes.',
+      'Supported by a $10,200 MeitY–AWS QCAL grant. Published in IEEE Access.',
     ],
   },
   {
@@ -499,8 +426,8 @@ export const RESEARCH_EXPERIENCE = [
     location: 'Manipal, India',
     current: false,
     points: [
-      'Co-developed EyeEncrypt, secure retinal vessel segmentation for 3,000+ fundus images (Diffie–Hellman, AES-256).',
-      'Demonstrated it to ophthalmologists at Kasturba Medical College. Published at ATIS 2022 and in a review.',
+      'Co-developed EyeEncrypt, encrypted retinal vessel segmentation for 3,000+ fundus images, and demonstrated it to ophthalmologists at Kasturba Medical College.',
+      'Published at ATIS 2022.',
     ],
   },
   {
@@ -512,8 +439,8 @@ export const RESEARCH_EXPERIENCE = [
     location: 'Manipal, India',
     current: false,
     points: [
-      'Fine-tuned BERT and XLNet on the 15,073-tweet ANTi-Vax dataset to separate misinformation from general vaccine discussion.',
-      'Linked Reddit authors by post-comment cosine similarity and used NetworkX to find misinformation clusters. Published in Procedia Computer Science.',
+      'Fine-tuned BERT and XLNet to separate vaccine misinformation from general discussion, and mapped where it clusters in a Reddit user graph.',
+      'Published in Procedia Computer Science.',
     ],
   },
 ] as const
@@ -529,9 +456,9 @@ export const PROFESSIONAL = {
       period: 'Oct 2025 – Present',
       current: true,
       points: [
-        'Lead developer of an agentic test-triage platform (RAG, LLM diagnosis, MCP) for hardware test failures, deployed in factories worldwide. It finds root causes for about 70% of previously undiagnosed failures.',
-        'Contributed to a support-queue agent that resolves 30% of routine requests. Together the two systems cut case volume 35% and MTTR 40%, saving $450,000 a year. Presented to Cisco\'s Chief Supply Chain Officer.',
-        'Took the platform from prototype to production with the security, platform and infrastructure teams, and turned test and quality engineers\' manual triage steps into agent workflows. Mentor 5+ junior engineers.',
+        'Lead developer of an agentic platform, built on RAG and MCP, that triages hardware test failures in Cisco factories worldwide. It finds the root cause for about 70% of failures that used to go undiagnosed.',
+        'Contributed to a support-queue agent that resolves 30% of routine requests. Together the two systems cut case volume 35% and MTTR 40%, saving $450,000 a year. Presented the work to Cisco\'s Chief Supply Chain Officer.',
+        'Took the platform from prototype to production. Mentor 5+ junior engineers.',
       ],
     },
     {
@@ -541,9 +468,9 @@ export const PROFESSIONAL = {
       period: 'Aug 2024 – Sep 2025',
       current: false,
       points: [
-        'Built Quality Transformation metrics engines tracking 10+ quality metrics across 200+ product lines.',
-        'Added agentic AI to failure analysis on factory test lines, and split legacy monoliths into 10+ FastAPI microservices on Kubernetes across 8 global sites.',
-        'Deployed a computer-vision system on assembly lines that flags connector edge gaps from camera images, replacing manual checks.',
+        'Built metrics engines that track 10+ quality metrics across 200+ product lines.',
+        'Split legacy monoliths into 10+ FastAPI microservices on Kubernetes, running at 8 global sites.',
+        'Deployed a computer-vision check on assembly lines that flags connector edge gaps, replacing manual inspection.',
       ],
     },
     {
@@ -553,8 +480,8 @@ export const PROFESSIONAL = {
       period: 'Jan 2024 – Jun 2024',
       current: false,
       points: [
-        'Rebuilt a Python 2 workflow as microservices with CI/CD. Deploys went from 6 hours to 4 minutes.',
-        'Built a supplier-name standardization pipeline across 50,000+ records. Second runner-up, Cisco Intern Case Study Competition.',
+        'Rebuilt a Python 2 workflow as microservices with CI/CD, cutting deploys from 6 hours to 4 minutes.',
+        'Standardized supplier names across 50,000+ records, which placed second runner-up in the Cisco Intern Case Study Competition.',
       ],
     },
   ],
@@ -603,7 +530,7 @@ export const ACHIEVEMENTS = [
     items: [
       {
         title: '25+ Cisco Connected Recognition awards',
-        detail: 'For technical contribution, mentoring and volunteering.',
+        detail: 'For technical work and mentoring at Cisco.',
         year: '2024–26',
       },
       {
@@ -663,17 +590,17 @@ export const ACHIEVEMENTS = [
       },
       {
         title: 'Co-founder & Technical Head, Project Kalpana',
-        detail: 'Co-founded a student group building a radio telescope. My proposal won the $13,000 university grant, and I led the software-defined radio and signal processing.',
+        detail: 'Student radio telescope project. My proposal won the $13,000 university grant, and I led the software-defined radio work.',
         year: '2022–23',
       },
       {
         title: 'General Secretary & Treasurer, ACM Student Chapter, Manipal',
-        detail: 'Organized 12+ workshops and hackathons. Participation grew 35%.',
+        detail: 'Ran 12+ workshops and hackathons. Participation grew 35%.',
         year: '2022–23',
       },
       {
         title: 'Technical Head, Astronomy Club of Manipal',
-        detail: 'Led 5+ projects and ran astronomy sessions and stargazing events for 200+ students.',
+        detail: 'Led 5+ projects and ran stargazing sessions for 200+ students.',
         year: '2021–23',
       },
     ],
